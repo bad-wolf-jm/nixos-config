@@ -31,6 +31,7 @@ in {
             user = {
                 name = "Jean-Martin Albert";
                 email = "jm.albert@gmail.com";
+                signingkeh = "~/.ssh/id_ed25519.pub";
             };
 
         };
