@@ -5,7 +5,7 @@
 { config, pkgs, ... }:
 
 {
-  imports =
+    imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
     ];
@@ -77,13 +77,7 @@
     description = "JM";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-      neovim 
-      alacritty
-      ripgrep
-      tmux
-      gcc
-      vscode
-      rofi
+       
     ];
   };
 
@@ -102,6 +96,7 @@
     nodejs
     brave
     remmina
+    alacritty
   ];
 
   virtualisation.virtualbox.guest.enable = true;

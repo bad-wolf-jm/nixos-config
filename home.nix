@@ -6,7 +6,7 @@ let
 
    configs = {
        qtile = "qtile";
-       # nvim = "nvim";
+       nvim = "nvim";
        rofi = "rofi";
        alacritty = "alacritty";
    };
@@ -23,8 +23,14 @@ in {
         nodejs
         gcc
         rofi
-	vscode
-	alacritty
+	      vscode
+	      alacritty
+        lua-language-server
+        clang-tools
+        ninja
+        cmake
+        dotnet-sdk_11
+        texliveFull
    ];
 
 	programs.git = {
@@ -42,12 +48,12 @@ in {
 	programs.bash = {
 		enable = true;
 		shellAliases = {
-			nrs = "sudo nixos-rebuild switch --flake ~/.nixos-config#tardis";
+			nrs = "sudo nixos-rebuild switch --impure --flake ~/.nixos-config#tardis";
 		};
 	};
 
     xdg.configFile = builtins.mapAttrs (name: subpath: {
-        source = create_symlink "${dotfiles}/{subpath}";
+        source = create_symlink "${dotfiles}/${subpath}";
         recursive = true;
     }) configs;
 }

@@ -167,3 +167,5 @@ configuration {
       sorting-method:    "name";
   }
 }
+
+@theme "/nix/store/yj06x6p853pxx8fq12sq1fgzcqn88kdj-rofi-2.0.0/share/rofi/themes/material.rasi"
