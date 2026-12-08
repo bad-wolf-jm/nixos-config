@@ -40,6 +40,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
         local buf    = args.buf
         local map    = function(mode, lhs, rhs) vim.keymap.set(mode, lhs, rhs, { buffer = buf }) end
 
+        map('n', '<leader>ca', vim.lsp.buf.code_action)
+        map('n', '<leader>ra', vim.lsp.buf.rename)
+        map({ 'n', 'x' }, '<leader>fm', function() vim.lsp.buf.format({ async = true }) end)
         map('n', 'K', vim.lsp.buf.hover)
         map('n', 'gd', vim.lsp.buf.definition)
         map('n', 'gD', vim.lsp.buf.declaration)
@@ -48,9 +51,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
         map('n', 'gr', vim.lsp.buf.references)
         map('n', 'gs', vim.lsp.buf.signature_help)
         map('n', 'gl', vim.diagnostic.open_float)
-        map('n', '<F2>', vim.lsp.buf.rename)
-        map({ 'n', 'x' }, '<F3>', function() vim.lsp.buf.format({ async = true }) end)
-        map('n', '<F4>', vim.lsp.buf.code_action)
 
         if client:supports_method('textDocument/documentHighlight') then
             local highlight_augroup = vim.api.nvim_create_augroup('my.lsp.highlight', { clear = false })
@@ -81,6 +81,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
         end
     end,
 })
+
 local caps = require("cmp_nvim_lsp").default_capabilities()
 vim.lsp.config['luals'] = {
     cmd = { 'lua-language-server' },
@@ -103,46 +104,46 @@ vim.lsp.config['luals'] = {
     },
 }
 
-vim.lsp.config['cssls'] = {
-    cmd = { 'vscode-css-language-server', '--stdio' },
-    filetypes = { 'css', 'scss', 'less' },
-    root_markers = { 'package.json', '.git' },
-    capabilities = caps,
-    settings = {
-        css = { validate = true },
-        scss = { validate = true },
-        less = { validate = true },
-    },
-}
+-- vim.lsp.config['cssls'] = {
+--     cmd = { 'vscode-css-language-server', '--stdio' },
+--     filetypes = { 'css', 'scss', 'less' },
+--     root_markers = { 'package.json', '.git' },
+--     capabilities = caps,
+--     settings = {
+--         css = { validate = true },
+--         scss = { validate = true },
+--         less = { validate = true },
+--     },
+-- }
 
-vim.lsp.config['phpls'] = {
-    cmd = { 'intelephense', '--stdio' },
-    filetypes = { 'php' },
-    root_markers = { 'composer.json', '.git' },
-    capabilities = caps,
-    settings = {
-        intelephense = {
-            files = {
-                maxSize = 5000000, -- default 5MB
-            },
-        },
-    },
-}
+-- vim.lsp.config['phpls'] = {
+--     cmd = { 'intelephense', '--stdio' },
+--     filetypes = { 'php' },
+--     root_markers = { 'composer.json', '.git' },
+--     capabilities = caps,
+--     settings = {
+--         intelephense = {
+--             files = {
+--                 maxSize = 5000000, -- default 5MB
+--             },
+--         },
+--     },
+-- }
 
-vim.lsp.config['ts_ls'] = {
-    cmd = { 'typescript-language-server', '--stdio' },
-    filetypes = {
-        'javascript', 'javascriptreact', 'javascript.jsx',
-        'typescript', 'typescriptreact', 'typescript.tsx',
-    },
-    root_markers = { 'package.json', 'tsconfig.json', 'jsconfig.json', '.git' },
-    capabilities = caps,
-    settings = {
-        completions = {
-            completeFunctionCalls = true,
-        },
-    },
-}
+-- vim.lsp.config['ts_ls'] = {
+--     cmd = { 'typescript-language-server', '--stdio' },
+--     filetypes = {
+--         'javascript', 'javascriptreact', 'javascript.jsx',
+--         'typescript', 'typescriptreact', 'typescript.tsx',
+--     },
+--     root_markers = { 'package.json', 'tsconfig.json', 'jsconfig.json', '.git' },
+--     capabilities = caps,
+--     settings = {
+--         completions = {
+--             completeFunctionCalls = true,
+--         },
+--     },
+-- }
 
 vim.lsp.config['zls'] = {
     cmd = { 'zls' },
@@ -206,19 +207,19 @@ vim.lsp.config['clangd'] = {
     -- },
 }
 
-vim.lsp.config['c3lsp'] = {
-    cmd = { 'c3-lsp' },
-    filetypes = { 'c3' },
-    root_markers = { 'project.json', '.git' },
-    capabilities = caps,
-}
+-- vim.lsp.config['c3lsp'] = {
+--     cmd = { 'c3-lsp' },
+--     filetypes = { 'c3' },
+--     root_markers = { 'project.json', '.git' },
+--     capabilities = caps,
+-- }
 
-vim.lsp.config['serve_d'] = {
-    cmd = { 'serve-d' },
-    filetypes = { 'd' },
-    root_markers = { 'dub.sdl', 'dub.json', '.git' },
-    capabilities = caps,
-}
+-- vim.lsp.config['serve_d'] = {
+--     cmd = { 'serve-d' },
+--     filetypes = { 'd' },
+--     root_markers = { 'dub.sdl', 'dub.json', '.git' },
+--     capabilities = caps,
+-- }
 
 vim.lsp.config['jsonls'] = {
     cmd = { 'vscode-json-languageserver', '--stdio' },
@@ -227,20 +228,20 @@ vim.lsp.config['jsonls'] = {
     capabilities = caps,
 }
 
-vim.lsp.config['hls'] = {
-    cmd = { 'haskell-language-server-wrapper', '--lsp' },
-    filetypes = { 'haskell', 'lhaskell' },
-    root_markers = { 'stack.yaml', 'cabal.project', 'package.yaml', '*.cabal', 'hie.yaml', '.git' },
-    capabilities = caps,
-    settings = {
-        haskell = {
-            formattingProvider = 'fourmolu',
-            plugin = {
-                semanticTokens = { globalOn = false }
-            },
-        },
-    },
-}
+-- vim.lsp.config['hls'] = {
+--     cmd = { 'haskell-language-server-wrapper', '--lsp' },
+--     filetypes = { 'haskell', 'lhaskell' },
+--     root_markers = { 'stack.yaml', 'cabal.project', 'package.yaml', '*.cabal', 'hie.yaml', '.git' },
+--     capabilities = caps,
+--     settings = {
+--         haskell = {
+--             formattingProvider = 'fourmolu',
+--             plugin = {
+--                 semanticTokens = { globalOn = false }
+--             },
+--         },
+--     },
+-- }
 
 vim.lsp.config['gopls'] = {
     cmd = { 'gopls' },
